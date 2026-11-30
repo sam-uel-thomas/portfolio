@@ -89,9 +89,6 @@ export default function Hero() {
         {/* Bottom row. Sits right on the fold, so it waits for the intro
             rather than for a scroll that may never happen. */}
         <Reveal start="intro">
-          {/* Availability lives in the header, where it stays visible past the
-              fold. Repeating it down here only drew attention to how little
-              else this row was carrying. */}
           <div className="border-t border-ink/15 pt-6">
             <a
               href="#work"

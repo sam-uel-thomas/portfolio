@@ -62,27 +62,6 @@ export default function OpengraphImage() {
           }}
         >
           <span>{site.email}</span>
-          {site.available ? (
-            <span
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 12,
-                fontSize: 22,
-                color: "#6b6b6b",
-              }}
-            >
-              <span
-                style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: 999,
-                  background: "#01B000",
-                }}
-              />
-              {site.availabilityLabel}
-            </span>
-          ) : null}
         </div>
       </div>
     ),

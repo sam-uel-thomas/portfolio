@@ -16,7 +16,7 @@ const links = [
 ];
 
 /**
- * Editorial top bar: wordmark, live availability status, nav and local time.
+ * Editorial top bar: wordmark and nav.
  *
  * It gets out of the way while you're reading down the page and returns the
  * moment you scroll back up — the nav is there when you go looking for it and
@@ -65,16 +65,6 @@ export default function Header() {
           {site.name}
           <sup className="text-[0.55rem] text-muted">©</sup>
         </SectionLink>
-
-        {site.available ? (
-          <div className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-2 lg:flex">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-            </span>
-            <span className="u-label">{site.availabilityLabel}</span>
-          </div>
-        ) : null}
 
         <nav className="flex items-center gap-4 sm:gap-7">
           {links.map((link) => (
