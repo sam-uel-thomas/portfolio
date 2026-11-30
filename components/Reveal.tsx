@@ -60,7 +60,9 @@ export default function Reveal({
   }, [start]);
 
   const Component = Tag as React.ElementType;
-  const isVisible = start === "intro" ? introReady : visible;
+  // On a tall screen the section after the hero is in view from the start, so
+  // everything waits for the intro, or it would play behind the cover.
+  const isVisible = introReady && (start === "intro" || visible);
 
   return (
     <Component

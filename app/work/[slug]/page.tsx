@@ -156,7 +156,7 @@ export default function CaseStudyPage({ params }: Params) {
           </Container>
 
           <Container>
-            <CaseFigure image={study.cover} start="intro" />
+            <CaseFigure image={study.cover} />
           </Container>
         </section>
 

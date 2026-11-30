@@ -100,7 +100,8 @@ export default function TextReveal({
     return () => observer.disconnect();
   }, [start]);
 
-  const visible = start === "intro" ? introReady : inView;
+  // In view isn't enough on its own: see Reveal.
+  const visible = introReady && (start === "intro" || inView);
   const words = parseAccentWords(text);
   const Component = Tag as React.ElementType;
 

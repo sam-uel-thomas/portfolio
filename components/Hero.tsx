@@ -27,10 +27,16 @@ export default function Hero() {
   );
 
   return (
-    <section id="top" className="relative flex min-h-[100svh] flex-col pt-14">
-      <Container className="flex flex-1 flex-col pb-10 pt-24">
-        {/* Name + the work — vertically centred */}
-        <div className="flex flex-1 items-center">
+    // A full screen up to 60rem, and no taller. The name stops growing at the
+    // page measure, so on a bigger screen a full-height hero is only emptier.
+    // The top of the work shows instead. A portrait tablet is tall for its
+    // width, so there the width caps it.
+    <section id="top" className="relative flex min-h-[min(100svh,60rem)] flex-col pt-14 md:min-h-[min(100svh,60rem,90vw)]">
+      <Container className="flex flex-1 flex-col pb-10 pt-12 md:pt-4">
+        {/* Name + the work, centred between the header and the bottom rule.
+            The extra room below sits it a touch high, which is where the eye
+            expects the middle to be. */}
+        <div className="flex flex-1 items-center pb-10 md:pb-[clamp(1.5rem,6svh,4rem)]">
           <div className="grid w-full grid-cols-4 items-center gap-y-14 md:grid-cols-12 md:gap-x-5">
             <div className="col-span-4 md:col-span-7">
               {/* Lags slightly behind the scroll, so the name sits on a plane

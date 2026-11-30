@@ -6,8 +6,6 @@ import type { CaseImage } from "@/content/site";
 
 type CaseFigureProps = {
   image: CaseImage;
-  /** Wait for the intro overlay to clear as well as for the scroll. */
-  start?: "view" | "intro";
   /**
    * Show part of the image in a frame of this shape, instead of all of it.
    * `position` is a CSS object-position, e.g. "100% 50%" keeps the right edge.
@@ -35,7 +33,6 @@ type CaseFigureProps = {
  */
 export default function CaseFigure({
   image,
-  start = "view",
   crop,
   tone = "light",
   className = "",
@@ -62,7 +59,8 @@ export default function CaseFigure({
     return () => observer.disconnect();
   }, []);
 
-  const visible = inView && (start === "view" || introReady);
+  // Waits for the intro overlay to clear as well as for the scroll.
+  const visible = inView && introReady;
 
   return (
     // The observer watches the figure, and the wipe is on the div inside it:
