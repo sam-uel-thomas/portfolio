@@ -17,7 +17,7 @@ import { projects } from "@/content/site";
 export default function Work() {
   return (
     <Section id="work" tone="ink">
-      <SectionHead label="Selected work" dark />
+      <SectionHead label="Selected work" dark start="intro" />
       <WorkLead projects={projects} tone="dark" />
     </Section>
   );

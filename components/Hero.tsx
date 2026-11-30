@@ -27,12 +27,16 @@ export default function Hero() {
   );
 
   return (
-    // A full screen up to 60rem, and no taller. The name stops growing at the
-    // page measure, so on a bigger screen a full-height hero is only emptier.
-    // The top of the work shows instead. A portrait tablet is tall for its
-    // width, so there the width caps it.
-    <section id="top" className="relative flex min-h-[min(100svh,60rem)] flex-col pt-14 md:min-h-[min(100svh,60rem,90vw)]">
-      <Container className="flex flex-1 flex-col pb-10 pt-12 md:pt-4">
+    // A full screen up to 60rem. Past that the name has stopped growing, so
+    // the hero lets the top of the work show instead of only getting emptier:
+    // its heading, 13rem or so, and not a second giant name to compete with
+    // this one. A portrait tablet is tall for its width, so there the width
+    // caps it.
+    <section
+      id="top"
+      className="relative flex min-h-[min(100svh,clamp(60rem,100svh-13rem,72rem))] flex-col pt-14 md:min-h-[min(100svh,clamp(60rem,100svh-13rem,72rem),90vw)]"
+    >
+      <Container className="flex flex-1 flex-col pb-10 pt-12 md:pt-4 [@media(min-width:768px)_and_(min-height:66rem)]:pb-0">
         {/* Name + the work, centred between the header and the bottom rule.
             The extra room below sits it a touch high, which is where the eye
             expects the middle to be. */}
@@ -45,7 +49,7 @@ export default function Hero() {
                 {/* What you are, in plain words, before the name: the first
                     thing someone hiring looks for. */}
                 <Reveal start="intro">
-                  <p className="u-label mb-6 text-ink md:mb-8">
+                  <p className="u-label mb-6 text-ink md:mb-[clamp(1.75rem,3.5svh,3rem)]">
                     {site.role} · {site.location}
                   </p>
                 </Reveal>
@@ -69,7 +73,7 @@ export default function Hero() {
                 {/* Indented to the second line of the name, so it reads as
                     hanging off "Thomas" rather than as a new block. Arrives
                     after the name has landed, then starts rolling. */}
-                <Reveal start="intro" delay={700} className="mt-8 pl-[10%] md:mt-10 md:pl-[16%]">
+                <Reveal start="intro" delay={700} className="mt-8 pl-[10%] md:mt-[clamp(2rem,4.5svh,3.75rem)] md:pl-[16%]">
                   <RollingWord
                     lead={heroRoll.lead}
                     words={heroRoll.words.map((item) => item.word)}
@@ -93,8 +97,9 @@ export default function Hero() {
         </div>
 
         {/* Bottom row. Sits right on the fold, so it waits for the intro
-            rather than for a scroll that may never happen. */}
-        <Reveal start="intro">
+            rather than for a scroll that may never happen. Gone once the
+            screen is tall enough to show the work, which says it better. */}
+        <Reveal start="intro" className="[@media(min-width:768px)_and_(min-height:66rem)]:hidden">
           <div className="border-t border-ink/15 pt-6">
             <a
               href="#work"
