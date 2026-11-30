@@ -2,6 +2,7 @@ import CaseFigure from "@/components/CaseFigure";
 import { TransitionLink } from "@/components/PageTransition";
 import Reveal from "@/components/Reveal";
 import TextReveal from "@/components/TextReveal";
+import WorkButton, { type ButtonKind } from "@/components/WorkButton";
 import type { CaseImage, Project } from "@/content/site";
 
 /**
@@ -73,26 +74,25 @@ function ProjectLink({
   return <div className={className}>{children}</div>;
 }
 
-function actionFor(project: Project) {
-  if (project.caseStudy) return { label: "Read the case study", glyph: "→" };
-  if (project.href.startsWith("http")) return { label: "Visit the site", glyph: "↗" };
-  return null;
-}
-
-/** The words of an action. Not a link itself, so it can sit inside one. */
-function ActionLabel({ project, tone }: { project: Project; tone: Tone }) {
-  const action = actionFor(project);
-  if (!action) return null;
+/** The project's button, or nothing if there's nowhere for it to go. */
+function ProjectButton({
+  project,
+  tone,
+  kind,
+}: {
+  project: Project;
+  tone: Tone;
+  kind: ButtonKind;
+}) {
+  const away = !project.caseStudy;
+  if (away && !project.href.startsWith("http")) return null;
   return (
-    <span className={`inline-flex items-center gap-2 text-sm font-medium ${TONES[tone].text}`}>
-      <span className="u-underline">{action.label}</span>
-      <span
-        aria-hidden="true"
-        className="transition-transform duration-500 ease-editorial group-hover:translate-x-1"
-      >
-        {action.glyph}
-      </span>
-    </span>
+    <WorkButton
+      label={away ? "Visit the site" : "Read the case study"}
+      away={away}
+      kind={kind}
+      tone={tone}
+    />
   );
 }
 
@@ -188,8 +188,8 @@ export default function WorkLead({
           ) : null}
 
           <Reveal delay={440}>
-            <ProjectLink project={lead} className="group mt-8 inline-flex">
-              <ActionLabel project={lead} tone={tone} />
+            <ProjectLink project={lead} className="group mt-8 inline-flex rounded-full">
+              <ProjectButton project={lead} tone={tone} kind="solid" />
             </ProjectLink>
           </Reveal>
         </div>
@@ -238,13 +238,15 @@ export default function WorkLead({
                     </div>
 
                     <p
-                      className={`col-span-4 max-w-md text-base leading-relaxed md:col-span-4 ${t.body}`}
+                      className={`col-span-4 max-w-md text-base leading-relaxed md:col-span-6 lg:col-span-3 xl:col-span-4 ${t.body}`}
                     >
                       {project.description}
                     </p>
 
-                    <div className="col-span-4 md:col-span-2 md:justify-self-end">
-                      <ActionLabel project={project} tone={tone} />
+                    {/* Beside the words where the button fits, under them
+                        where it doesn't. */}
+                    <div className="col-span-4 md:col-span-6 md:col-start-7 lg:col-span-3 lg:col-start-auto lg:justify-self-end xl:col-span-2">
+                      <ProjectButton project={project} tone={tone} kind="outline" />
                     </div>
                   </ProjectLink>
                 </Reveal>

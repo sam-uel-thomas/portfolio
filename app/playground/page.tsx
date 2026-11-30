@@ -14,6 +14,7 @@ import WorkLead from "@/components/WorkLead";
 import WorkSticky from "@/components/WorkSticky";
 import HeroWithWork from "./_specimens/HeroWithWork";
 import LivingSplat from "./_specimens/LivingSplat";
+import WorkButtons from "./_specimens/WorkButtons";
 import NowBoard from "./_specimens/NowBoard";
 import { CopyEmail, RollText } from "./_specimens/RollText";
 import RollingWord from "@/components/RollingWord";
@@ -124,6 +125,13 @@ const specimens = {
     lives: "Work, replacing 10",
     note: "Number 10 after the critique. PRNTRS's name, story and numbers now sit beside one picture, so they share a laptop screen instead of arriving a screen and a half later. The picture is the dashboard, not PRNTRS's own homepage, which the hero already shows. Pollan and PrintDays become a compact list sized to the one line each has. The big “Selected works” heading goes, since PRNTRS is the big type now.",
   },
+  workButtons: {
+    n: "13",
+    title: "Buttons that *move*.",
+    kind: "Micro-interaction",
+    lives: "Work, on every project",
+    note: "“Read the case study” and “Visit the site” read as plain text at the moment. Five ways to make them buttons, with movement borrowed from Awwwards. Each is shown solid for the lead project and outlined for a row, where hovering anywhere on the row sets it off.",
+  },
 } satisfies Record<string, SpecimenInfo>;
 
 
@@ -153,7 +161,7 @@ export default function Playground() {
             <div className="col-span-4 md:col-span-8">
               <p className="u-label mb-6 text-ink">Playground</p>
               <h1 className="font-sans text-[clamp(3rem,9vw,8.5rem)] font-bold leading-[0.88] tracking-tightest text-ink">
-                <AccentText text="Twelve *ideas*, all live." />
+                <AccentText text="Thirteen *ideas*, all live." />
               </h1>
             </div>
             <p className="col-span-4 self-end text-lg leading-relaxed text-ink/80 md:col-span-4">
@@ -273,8 +281,8 @@ export default function Playground() {
             <span className="u-label">Updated Nov 2026</span>
           </div>
           <NowBoard
-            available={site.available}
-            availabilityLabel={site.availabilityLabel}
+            available
+            availabilityLabel="Available for work"
             rows={[
               { label: "Building", value: "PRNTRS, a print studio operating system" },
               { label: "Learning", value: "", placeholder: "Something you’re learning" },
@@ -318,6 +326,14 @@ export default function Playground() {
         <Specimen info={specimens.workLead}>
           <SectionHead label="Selected work" />
           <WorkLead projects={projects} />
+        </Specimen>
+
+        {/* ── 13 ───────────────────────────────────────────────────────── */}
+        <Specimen info={specimens.workButtons}>
+          <WorkButtons
+            lead={projects.find((project) => project.caseStudy) ?? projects[0]}
+            row={projects.find((project) => !project.caseStudy) ?? projects[0]}
+          />
         </Specimen>
 
         <Container className="pb-24 pt-8">

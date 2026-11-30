@@ -42,13 +42,6 @@ export const site = {
   email: "hello@madebysamthomas.com",
   location: "London, UK",
   timezone: "Europe/London",
-  available: true,
-  availabilityLabel: "Available for work",
-  /**
-   * What you're open to, said once, in the footer beside the email. Every
-   * page ends on it, so it's the one place to say what kind of work you want.
-   */
-  openTo: "Open to software engineering roles.",
   /**
    * Your CV, as a file in /public, e.g. "/sam-thomas-cv.pdf". Leave it empty
    * and the footer leaves the link out.

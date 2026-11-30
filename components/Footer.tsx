@@ -28,20 +28,11 @@ export default function Footer() {
     <footer className="bg-ink text-paper">
       <Container className="py-12 md:py-16">
         <div className="grid grid-cols-4 gap-y-10 md:grid-cols-12 md:gap-x-5">
-          {/* What you're open to, then the address, at a size that makes it
-              the obvious thing to do next. */}
+          {/* The address, at a size that makes it the obvious thing to do
+              next. */}
           <div className="col-span-4 md:col-span-7">
             <h2 className="sr-only">Contact</h2>
-            <p className="flex items-baseline gap-2.5 text-sm leading-snug text-paper/70">
-              {site.available ? (
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 shrink-0 -translate-y-px rounded-full bg-accent"
-                />
-              ) : null}
-              {site.openTo}
-            </p>
-            <Magnetic strength={0.18} padding={20} className="mt-5 inline-block max-w-full">
+            <Magnetic strength={0.18} padding={20} className="inline-block max-w-full">
               <a
                 href={`mailto:${site.email}`}
                 className="group inline-flex max-w-full items-baseline gap-3 break-words font-sans text-[clamp(1.1rem,5.4vw,1.75rem)] font-bold leading-[1.05] tracking-tight text-paper md:text-[clamp(1.5rem,3.1vw,3.25rem)]"
